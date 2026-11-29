@@ -173,13 +173,38 @@ with st.expander("View input record (32 features)"):
 
 model = joblib.load(ARTIFACTS_DIR / "final_model.pkl")
 CLASS_NAMES = {0: "DoS", 1: "Normal", 2: "Probe", 3: "R2L", 4: "U2R"}
+CLASS_INFO = {
+    "Normal": "Legitimate traffic with no sign of an attack.",
+    "DoS": "Denial of Service: the connection tries to overwhelm a service so real users cannot use it.",
+    "Probe": "Probing: the connection scans the target for open ports or weaknesses.",
+    "R2L": "Remote to Local: an outside machine tries to gain unauthorized access to a local account.",
+    "U2R": "User to Root: a normal user account tries to gain administrator (root) privileges.",
+}
 model.predict(input_df)
 if st.button("🔍 Predict", type="primary"):
     prediction = model.predict(input_df)[0]
     probabilities = model.predict_proba(input_df)[0]
 
-    st.subheader("Prediction")
-    st.metric("Predicted class ", CLASS_NAMES[prediction])
+    label = CLASS_NAMES[prediction]
+    confidence = probabilities[list(model.classes_).index(prediction)]
+
+    if label == "Normal":
+        color = "#10B981"
+        headline = "✅ This connection looks NORMAL"
+    else:
+        color = "#EF4444"
+        headline = f"🚨 This connection is an ATTACK of type {label}"
+
+    st.markdown(
+        f"""
+    <div style="background-color:#1E293B; border:2px solid {color}; border-radius:12px; padding:20px 24px;">
+    <div style="color:{color}; font-size:2rem; font-weight:700;">{headline}</div>
+    <div style="color:#CBD5E1; font-size:1.1rem; margin-top:6px;">{CLASS_INFO[label]}</div>
+    <div style="color:#F8FAFC; font-size:1.1rem; margin-top:10px;">Model confidence: <b>{confidence:.1%}</b></div>
+    </div>
+    """,
+        unsafe_allow_html=True,
+    )
 
     probability_df = pd.DataFrame(
         {"Probability ": probabilities}, 
