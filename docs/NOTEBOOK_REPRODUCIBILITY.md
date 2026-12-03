@@ -59,3 +59,7 @@ The initial full run used the noninteractive Agg backend, which omitted embedded
 The histogram model's fresh output reproduced 85.04% accuracy, 83.97% weighted F1, and 85.90% weighted precision. The historical opening summary remains unchanged. The neural model is a separate experiment, not a replacement for the histogram pipeline.
 
 See [the verification receipt](NOTEBOOK_VERIFICATION.json) for source hash, scope, and local evidence paths. Generated notebooks and HTML previews remain ignored under `reports/notebook-runs/`. The Python 3.13 environment can be selected directly in VS Code; no global kernel registration was needed.
+
+## Notebook language update
+
+The subsequent notebook language cleanup changed markdown and comments and removed a non-executable failed-code reference. All 49 executable-cell syntax trees, recorded outputs, execution counts, and code-cell metadata match the version before that cleanup. The verification receipt records the earlier notebook file hash; prose edits change that hash without changing the calculations. The receipt is historical execution evidence, not a new run of the wording-only revision.
