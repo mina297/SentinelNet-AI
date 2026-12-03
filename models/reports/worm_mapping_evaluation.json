@@ -1,0 +1,66 @@
+{
+  "git_commit": "8a1c0de37d6b309924aeb2a688c5e09987ee053d",
+  "operation": "saved-model evaluation only; no fitting or retraining",
+  "mapping": "worm=DoS; notebook reference",
+  "evaluation_rows": 22544,
+  "features": 41,
+  "worm_rows_zero_based": [
+    3111,
+    17625
+  ],
+  "worm_predictions": [
+    "Normal",
+    "Normal"
+  ],
+  "historical_report_reproduced_before_relabeling": true,
+  "historical_confusion_matrix_reproduced_before_relabeling": true,
+  "old_xgboost_metrics": {
+    "accuracy": 0.7905872959545777,
+    "macro_f1": 0.6127345025309854,
+    "weighted_f1": 0.7610169735195191
+  },
+  "new_xgboost_metrics": {
+    "accuracy": 0.7905872959545777,
+    "macro_f1": 0.612739376242365,
+    "weighted_f1": 0.7610513396632477
+  },
+  "new_support": {
+    "DoS": 7460,
+    "Normal": 9711,
+    "Probe": 2421,
+    "R2L": 2885,
+    "U2R": 67
+  },
+  "mlflow_run_id": "6af810b27b38403886ebd3599be9a7c3",
+  "mlflow_status": "FINISHED",
+  "mlflow_store_relative": "mlflow-data/worm-dos-rerun",
+  "mlflow_model_logged": false,
+  "superseded_historical_run_id": "063cf70af5c64f0795bb440b1fe0078c",
+  "random_forest": {
+    "status": "not_rerun",
+    "reason": "Original 41-feature saved model is missing; notebook models are different experiments.",
+    "historical_results_preserved": true
+  },
+  "protected_files_unchanged": true,
+  "artifact_hashes": {
+    "models/artifacts/xgboost_pipeline.joblib": "18676dc02dd651453685c2212306128ecb7d70917ae91031c544af6f7d2c43bd",
+    "models/artifacts/xgboost_label_encoder.joblib": "fff505ce269d1bd603292fd2107e195df923f13cddfde1bef95074ef9e80a707",
+    "data/raw/KDDTest+.txt": "95e6a286c720e7b5c27f56131918124e9278c4b410e9ee7c4f11e0439ffddaab",
+    "src/data/preprocessing.py": "d5ff73c0bcc007323354bf33d1a6f4c9f75dd2b469739cde55647c382b92c1ab"
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "mlflow": "3.18.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "load_warning_categories": [],
+  "validation": {
+    "data_input_and_mlflow_tests_passed": 21,
+    "report_support_and_matrix_totals_checked": true,
+    "comparison_metrics_checked": true,
+    "random_forest_values_preserved": true,
+    "git_diff_check_passed": true
+  }
+}

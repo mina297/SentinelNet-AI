@@ -1,3 +1,3 @@
-model,accuracy,macro_f1,weighted_f1
-XGBoost Depth 4,0.7905872959545777,0.6127345025309854,0.7610169735195191
-Random Forest,0.7461852377572746,0.5168162024953612,0.7039760550482772
+model,accuracy,macro_f1,weighted_f1,evaluation_status,worm_mapping
+XGBoost Depth 4,0.7905872959545777,0.612739376242365,0.7610513396632477,reevaluated_saved_model,DoS
+Random Forest,0.7461852377572746,0.5168162024953612,0.7039760550482772,historical_not_rerun_missing_model,R2L (historical)

@@ -1,5 +1,7 @@
 # Worm mapping alignment
 
+**Evaluation follow-up:** XGBoost reports have now been refreshed with `worm=DoS`. Random Forest remains historical because its original saved model is missing. See [the rerun report](WORM_EVALUATION_RERUN.md) and [machine-readable receipt](../models/reports/worm_mapping_evaluation.json). The findings and patch below describe the initial mapping-fix review before this approved rerun.
+
 ## Decision and implementation
 
 The notebook is the reference. `src/data/preprocessing.py` defines `ATTACK_MAPPING`, used by `map_attack_labels()` and therefore `prepare_dataset()`. The original mapping at line 47 was `"worm": "R2L"`; it is now `"worm": "DoS"`, grouped under DoS at line 23. No other mapping or source statement changed.

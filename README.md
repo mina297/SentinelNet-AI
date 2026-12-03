@@ -94,9 +94,9 @@ The local NSL-KDD files contain **125,973 training records** and **22,544 test r
 
 Training support is Normal 67,343; DoS 45,927; Probe 11,656; R2L 995; U2R 52. Minority-class results are essential to interpreting overall metrics.
 
-The notebook and source module both assign `worm` to DoS. Historical source-based test reports used R2L for two records and remain unchanged; see [the mapping review](docs/WORM_MAPPING_REVIEW.md) before comparing their class counts or scores.
+The notebook and source module both assign `worm` to DoS. XGBoost test reports have been refreshed under DoS; historical Random Forest reports still use R2L for two records; see [the mapping review](docs/WORM_MAPPING_REVIEW.md) before comparing their class counts or scores.
 
-The isolated notebook run reproduced the histogram experiment's **85.04% accuracy, 83.97% weighted F1, and 85.90% weighted precision**. The saved [XGBoost test report](models/reports/xgboost_depth_4_test_report.csv) records **79.06% accuracy and 0.6127 macro F1**, with R2L recall about 14.51% and U2R recall about 23.88%. These describe separate experiments with different feature/mapping paths. No new metric was calculated for this documentation update.
+The isolated notebook run reproduced the histogram experiment's **85.04% accuracy, 83.97% weighted F1, and 85.90% weighted precision**. The saved [XGBoost test report](models/reports/xgboost_depth_4_test_report.csv) records **79.06% accuracy and 0.6127 macro F1**, with R2L recall about 14.52% and U2R recall about 23.88%. These describe separate models and feature sets. The XGBoost values come from the approved saved-model reevaluation with `worm=DoS`; see [the rerun report](docs/WORM_EVALUATION_RERUN.md). Notebook results remain unchanged.
 
 Test results informed exploratory notebook choices, so its scores do not constitute an untouched-holdout claim. The notebook's historical outputs remain reference values; generated run outputs and manifests identify fresh executions. Full computation passed in the recorded environment; inline plots were separately verified through the model stage after a plotting-backend correction.
 

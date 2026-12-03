@@ -104,3 +104,15 @@ The checked integration passed 36 tests and four output-safety subtests. The foc
 The original full grid search and neural training were not repeated for this tracking integration. Existing notebook cells and their stored outputs are identical; the added cells are opt-in. The earlier full-run receipt refers to the pre-tracking notebook file hash. Full neural-model bundle logging and automatic instrumentation of every standalone training script are outside this integration's scope.
 
 API references: [MLflow tracking](https://mlflow.org/docs/latest/ml/tracking/) and [sklearn model flavor](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.sklearn.html).
+
+## Worm mapping evaluation follow-up
+
+The approved saved-XGBoost reevaluation uses `worm=DoS`, matching the notebook. It is recorded in a separate local store, `mlflow-data/worm-dos-rerun`, preserving the original tracking database and all previous runs. The new run ID is `6af810b27b38403886ebd3599be9a7c3`. It contains metrics, class support, a classification report, confusion-matrix CSV/PNG, package versions, and model/encoder/data/mapping hashes; no new model was fitted or logged.
+
+To inspect this store locally:
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.mlflow_experiments ui --store-dir mlflow-data/worm-dos-rerun --port 5001
+```
+
+Open `http://127.0.0.1:5001`. This ignored store is local; its run data is not included by merging the report branch. Portable results and provenance are in [the evaluation receipt](../models/reports/worm_mapping_evaluation.json). The old source-based run remains historical, and Random Forest cannot be reevaluated until its original 41-feature model is available. See [the rerun report](WORM_EVALUATION_RERUN.md).
