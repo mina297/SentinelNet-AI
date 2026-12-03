@@ -1,3 +1,5 @@
+> **Historical planning proposal:** This document preserves the original work allocation and assessment snapshot. For current implementation status, remaining decisions, and suggested follow-up ownership, use the [project handoff](docs/PROJECT_HANDOFF.md) and [README](README.md). Its original checklists are not a current completion record.
+
 # SentinelNet — Team Work Distribution & Development Plan
 
 > **Project:** SentinelNet — Real-Time Network Intrusion & Threat Risk Scoring  

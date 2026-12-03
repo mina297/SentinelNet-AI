@@ -1,49 +1,57 @@
 # SentinelNet project guide
 
-The repository root is `SentinelNet-AI/`. The earlier double-nested folder layout is no longer current.
+The project lives directly in the `SentinelNet-AI/` repository root. There is no double-nested project directory in the current checkout.
 
 ## Reading order
 
-1. Open [the notebook](../notebooks/01_Data_Collection_and_Understanding.ipynb) for the analysis presentation and recorded experiments.
-2. Read [the presentation review](NOTEBOOK_PRESENTATION_REVIEW.md) for editing scope and existing execution limitations.
-3. Consult [the team work plan](../SentinelNet_Team_Work_Distribution.md) for the proposed workstream boundaries. It is a planning document, not a completion record.
+1. [README](../README.md): current status and commands.
+2. [Notebook](../notebooks/01_Data_Collection_and_Understanding.ipynb): analysis narrative and experiments.
+3. [Reproduction guide](NOTEBOOK_REPRODUCIBILITY.md) and [verification receipt](NOTEBOOK_VERIFICATION.json): execution procedure and recorded evidence.
+4. [Team handoff](PROJECT_HANDOFF.md): remaining decisions and role-based follow-up.
+5. [Presentation review](NOTEBOOK_PRESENTATION_REVIEW.md): historical record of the presentation-only branch. Its execution limitations are a snapshot predating the reproducibility fixes.
 
-## Folder responsibilities
+## Repository layout
 
-- `notebooks/`: analysis narrative, experiments, figures, and recorded notebook outputs.
-- `data/raw/`: original NSL-KDD training and test records.
-- `data/processed/`: labeled CSV exports; the notebook also writes its model exports here.
-- `src/data/`: schema, loading, label mapping, and input/dataset validation.
-- `src/features/`: reusable categorical encoding and numeric scaling.
-- `src/models/`: Random Forest, Extra Trees, and XGBoost training, comparison, cross-validation, and evaluation scripts.
-- `src/api/`: Python prediction functions and predictor tests; no HTTP server is defined here.
-- `src/scraping/`: reserved placeholder for future work.
-- `models/artifacts/`: model files loaded by application components, including histogram and XGBoost artifacts.
-- `models/reports/`: saved experiment comparisons and evaluation CSVs.
-- `dashboard/`: Streamlit application and its SHAP presentation.
-- `tests/`: data-pipeline and input-validation tests. Additional predictor tests live in `src/api/`.
-- `config/` and `reports/`: reserved directories, currently placeholders.
-- `docs/`: repository navigation and notebook presentation/review notes.
-
-No source files, datasets, models, or teammate-owned folders were moved or renamed during this organization pass. Existing names and import paths remain valid.
-
-## Notebook launch
-
-From the repository root, activate the team's existing environment, then:
-
-```powershell
-Set-Location notebooks
-python -m notebook
+```text
+SentinelNet-AI/
+|-- dashboard/app.py
+|-- data/
+|   |-- raw/                     Original train/test files
+|   `-- processed/               Labeled CSVs and direct notebook exports
+|-- docs/                        Navigation, reproduction, and handoff
+|-- models/
+|   |-- artifacts/               Saved application models and SHAP background
+|   `-- reports/                 Model comparison and evaluation CSVs
+|-- notebooks/                   Presented analysis notebook
+|-- reports/notebook-runs/       Local verification evidence (ignored by Git)
+|-- src/
+|   |-- data/                    Schema, loading, mapping, validation
+|   |-- features/                Reusable encoding and scaling
+|   |-- models/                  Training, experiments, CV, evaluation
+|   |-- api/                     Python inference functions and predictor tests
+|   `-- scraping/                Reserved placeholder
+|-- tests/                       Data/input/runner tests
+|-- tools/verify_notebook.py     Fresh-kernel verification runner
+|-- config/                     Reserved placeholder
+|-- requirements.txt            Existing application dependencies
+|-- requirements-notebook.txt   Direct notebook/verification dependencies
+`-- requirements-notebook-lock.txt  Checked Windows/Python 3.13 versions
 ```
 
-This working directory matches the notebook's existing `Path.cwd().parent` assumption. The notebook's saved kernel is Python 3.13.15 (`ml`); this is provenance, not a pinned installation specification.
+No application files, artifacts, or folders were moved or renamed during the handoff update.
 
-Running all cells trains multiple models, performs 540 grid-search fits, and writes dataset/model exports. The current requirements omit TensorFlow, SHAP, and pytest. Use the team-approved environment rather than interpreting these launch instructions as a verified fresh installation.
+## Two inference paths
 
-## Application boundaries
+The shared Python predictor uses 41 features, an XGBoost pipeline, and a saved label encoder. Its schema is in `src/data/schema.py`.
 
-The shared predictor loads the 41-feature XGBoost pipeline. The dashboard independently loads the 32-feature histogram pipeline. They are separate inference paths today. AbuseIPDB, NVD/CVE, risk prioritization, and live capture are future work in this checkout.
+The notebook's histogram experiment and dashboard use 32 features. The dashboard independently loads `final_model.pkl` and `shap_background.pkl`; it does not call the shared XGBoost predictor.
 
-## Repository overview
+Each saved model includes preprocessing in its pipeline, but the two paths are not one integrated inference service. See the [handoff decisions](PROJECT_HANDOFF.md#priority-1-shared-data-and-model-contract) before changing either interface.
 
-The root README contains an older assessment snapshot. Its historical progress checklist and nested paths are superseded by the navigation note at its beginning and this guide. Model and application implementation details remain owned by the corresponding teammates.
+## Execution and generated files
+
+Use the repository-root commands in the [README](../README.md). The notebook now discovers the root from its current directory or parents; changing into `notebooks/` is not required.
+
+The verifier writes generated files into a new ignored run directory, leaving the source notebook and committed data/model files unchanged. Direct interactive notebook execution keeps its original export destination unless the output-directory environment variable is supplied. See the [reproduction guide](NOTEBOOK_REPRODUCIBILITY.md) for exact behavior, stage selection, timeouts, and output safeguards.
+
+Ignored local run evidence is not included in a fresh clone. The committed [receipt](NOTEBOOK_VERIFICATION.json) summarizes the prior verification; rerun the relevant stage to generate your own evidence.
