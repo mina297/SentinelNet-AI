@@ -1,0 +1,19 @@
+{
+  "python": "3.13.14",
+  "params": {},
+  "metrics": {
+    "accuracy": 0.9990871204604088,
+    "macro_f1": 0.9677547879116444,
+    "weighted_f1": 0.9990892945315671
+  },
+  "tags": {
+    "source_kind": "saved_report_import",
+    "evaluation_split": "validation_20_percent",
+    "source_report": "xgboost_comparison.csv",
+    "source_sha256": "f9b8e3b8a0e229fefd665f75cdd6762c6571d9151949486bc3fd03efd713d1dc",
+    "import_key": "0dfad01fe577dcf07250ac33753061795425dc0a271fbc0d3075e981284a7cf5",
+    "mapping_convention": "src.data.preprocessing",
+    "model_logged": "false",
+    "provenance_note": "Recorded CSV values; not a new fit or evaluation. Model identity not reconstructed."
+  }
+}

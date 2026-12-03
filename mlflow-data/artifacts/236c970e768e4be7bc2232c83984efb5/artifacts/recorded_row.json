@@ -1,0 +1,8 @@
+{
+  "experiment": "Random Forest Baseline",
+  "n_estimators": "200",
+  "max_depth": "",
+  "learning_rate": "",
+  "accuracy": "0.9990871204604088",
+  "macro_f1": "0.9677547879116444"
+}

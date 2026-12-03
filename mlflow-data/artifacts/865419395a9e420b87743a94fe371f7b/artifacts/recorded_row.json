@@ -1,0 +1,10 @@
+{
+  "experiment": "XGBoost Baseline",
+  "n_estimators": "300",
+  "max_depth": "6",
+  "learning_rate": "0.1",
+  "mean_accuracy": "0.9992299924051948",
+  "std_accuracy": "0.00020792017798935606",
+  "mean_macro_f1": "0.9556320855556354",
+  "std_macro_f1": "0.017632913830726234"
+}

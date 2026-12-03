@@ -6,11 +6,38 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 import io
-BASE_DIR = Path(__file__).parent.parent # go up in directories 2 steps to get Sentinel Ai 
+BASE_DIR = Path(__file__).resolve().parents[1]
 ARTIFACTS_DIR = BASE_DIR / "models" / "artifacts" # Where the model was stored
 
 st.set_page_config(page_title="SentinelNet-AI", layout="wide", page_icon="🛰️")
 st.title("🛰️ SentinelNet-AI")
+
+@st.cache_data(show_spinner=False)
+def training_category_counts():
+    labels = pd.read_csv(
+        BASE_DIR / "data" / "processed" / "train_labeled.csv",
+        usecols=["attack_type"],
+    )["attack_type"]
+    return (
+        labels.value_counts()
+        .reindex(["Normal", "DoS", "Probe", "R2L", "U2R"], fill_value=0)
+        .rename_axis("Attack category")
+        .rename("Training connections")
+        .to_frame()
+    )
+
+
+st.subheader("Training data: connection categories")
+st.bar_chart(
+    training_category_counts(),
+    x_label="Attack category",
+    y_label="Training connections",
+)
+st.caption(
+    "Source: NSL-KDD training records in data/processed/train_labeled.csv. "
+    "These are historical dataset counts, not live alerts."
+)
+
 st.write(
     "Network intrusion detection with a Histogram-based Gradient Boosting classifier. "
     "The model predicts whether a network connection is normal or an attack "

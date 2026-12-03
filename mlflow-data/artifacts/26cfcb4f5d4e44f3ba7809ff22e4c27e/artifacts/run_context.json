@@ -1,0 +1,22 @@
+{
+  "python": "3.13.14",
+  "params": {
+    "n_estimators": "200",
+    "max_depth": "6.0",
+    "learning_rate": "0.2"
+  },
+  "metrics": {
+    "accuracy": 0.9992458821194682,
+    "macro_f1": 0.9796925306725426
+  },
+  "tags": {
+    "source_kind": "saved_report_import",
+    "evaluation_split": "validation_20_percent",
+    "source_report": "xgboost_tuning.csv",
+    "source_sha256": "d0caddd5d9ac6871c9e86d1e51b6cf4f53a66b7df43c45efad74352de3e7b961",
+    "import_key": "341344ada76dc390a5711528a0710f9fcc3b347c331e20a7f82b912bb52af1fd",
+    "mapping_convention": "src.data.preprocessing",
+    "model_logged": "false",
+    "provenance_note": "Recorded CSV values; not a new fit or evaluation. Model identity not reconstructed."
+  }
+}

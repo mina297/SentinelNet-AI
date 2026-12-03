@@ -1,0 +1,6 @@
+{
+  "experiment": "Balanced Subsample",
+  "accuracy": "0.9987299067275253",
+  "macro_f1": "0.9499698103092931",
+  "weighted_f1": "0.9987165664691458"
+}
