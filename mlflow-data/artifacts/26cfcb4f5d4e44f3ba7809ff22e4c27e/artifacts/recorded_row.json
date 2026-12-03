@@ -1,0 +1,8 @@
+{
+  "experiment": "Higher Learning Rate",
+  "n_estimators": "200",
+  "max_depth": "6.0",
+  "learning_rate": "0.2",
+  "accuracy": "0.9992458821194682",
+  "macro_f1": "0.9796925306725426"
+}

@@ -1,0 +1,24 @@
+{
+  "python": "3.13.14",
+  "params": {
+    "n_estimators": "300",
+    "max_depth": "6",
+    "learning_rate": "0.1"
+  },
+  "metrics": {
+    "mean_accuracy": 0.9992299924051948,
+    "std_accuracy": 0.00020792017798935606,
+    "mean_macro_f1": 0.9556320855556354,
+    "std_macro_f1": 0.017632913830726234
+  },
+  "tags": {
+    "source_kind": "saved_report_import",
+    "evaluation_split": "training_5_fold_cv",
+    "source_report": "xgboost_cv_results.csv",
+    "source_sha256": "4d8b3a09da3a3fa4db9f6f3f88ae3126c1528c659691837a98747fd206d41dfa",
+    "import_key": "c267a535f1f62c2d77442bd696a6055e0a034df67fbf095b17403bf4a94b326b",
+    "mapping_convention": "src.data.preprocessing",
+    "model_logged": "false",
+    "provenance_note": "Recorded CSV values; not a new fit or evaluation. Model identity not reconstructed."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "experiment": "Depth 4",
+  "n_estimators": "300",
+  "max_depth": "4.0",
+  "learning_rate": "0.1",
+  "accuracy": "0.9993649533637626",
+  "macro_f1": "0.9797761583149918"
+}

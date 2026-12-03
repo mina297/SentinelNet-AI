@@ -1,0 +1,19 @@
+{
+  "python": "3.13.14",
+  "params": {},
+  "metrics": {
+    "accuracy": 0.9988886683865846,
+    "macro_f1": 0.9670495975831482,
+    "weighted_f1": 0.998890964807801
+  },
+  "tags": {
+    "source_kind": "saved_report_import",
+    "evaluation_split": "validation_20_percent",
+    "source_report": "rf_experiments.csv",
+    "source_sha256": "2733033ace6fe658f73d0302ded24a6f57855ffbfbdf3d62677d875eea8a7a04",
+    "import_key": "c1f27c041a1fee0eb0bf1c67736a283c4fb5b49274bb6eca5bc50bd4fa9d7381",
+    "mapping_convention": "src.data.preprocessing",
+    "model_logged": "false",
+    "provenance_note": "Recorded CSV values; not a new fit or evaluation. Model identity not reconstructed."
+  }
+}

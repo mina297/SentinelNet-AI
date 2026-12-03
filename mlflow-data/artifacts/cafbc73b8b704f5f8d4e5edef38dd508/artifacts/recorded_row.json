@@ -1,0 +1,6 @@
+{
+  "experiment": "Min Samples Leaf 2",
+  "accuracy": "0.998571145068466",
+  "macro_f1": "0.9592604404298584",
+  "weighted_f1": "0.998588472483874"
+}

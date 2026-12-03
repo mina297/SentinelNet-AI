@@ -1,0 +1,6 @@
+{
+  "experiment": "Extra Trees No Class Weight",
+  "accuracy": "0.9986108354832308",
+  "macro_f1": "0.9528976557093675",
+  "weighted_f1": "0.998605659163965"
+}

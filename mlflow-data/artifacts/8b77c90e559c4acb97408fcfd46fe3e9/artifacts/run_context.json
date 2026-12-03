@@ -1,0 +1,19 @@
+{
+  "python": "3.13.14",
+  "params": {},
+  "metrics": {
+    "accuracy": 0.9990871204604088,
+    "macro_f1": 0.9677547879116444,
+    "weighted_f1": 0.9990892945315671
+  },
+  "tags": {
+    "source_kind": "saved_report_import",
+    "evaluation_split": "validation_20_percent",
+    "source_report": "tree_model_comparison.csv",
+    "source_sha256": "6d9b7c77a111eb94b93e4f8aa5e2f3adca80279a8612381cb410307581ae4a0b",
+    "import_key": "66ee3cbdacdd61d8f3985fc2313c6528eae86e04ad483eb5e0f75ce2efdd0edd",
+    "mapping_convention": "src.data.preprocessing",
+    "model_logged": "false",
+    "provenance_note": "Recorded CSV values; not a new fit or evaluation. Model identity not reconstructed."
+  }
+}
