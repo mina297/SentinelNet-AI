@@ -100,6 +100,10 @@ The isolated notebook run reproduced the histogram experiment's **85.04% accurac
 
 Test results informed exploratory notebook choices, so its scores do not constitute an untouched-holdout claim. The notebook's historical outputs remain reference values; generated run outputs and manifests identify fresh executions. Full computation passed in the recorded environment; inline plots were separately verified through the model stage after a plotting-backend correction.
 
+## MLflow experiment tracking
+
+Local MLflow tracking supports tagged CSV imports, fresh evaluation of the saved XGBoost pipeline, and opt-in notebook runs with parameters, metrics, confusion matrices, and classical model artifacts. See [the MLflow guide](docs/MLFLOW.md) for setup and commands. Historical imports and fresh evaluations are labeled separately; existing application artifacts remain unchanged.
+
 ## Remaining work
 
 1. Agree on attack mapping, application model, feature contract, artifact metadata, and evaluation policy.
