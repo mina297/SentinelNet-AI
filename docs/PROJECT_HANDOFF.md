@@ -34,7 +34,7 @@ These are follow-up items for the application/model owners. The documentation br
 
 Resolve:
 
-1. The notebook maps `worm` to DoS, while `src/data/preprocessing.py` maps it to R2L. Two test records are affected. Document the chosen taxonomy and regenerate affected reports only after that decision.
+1. Resolved: the notebook is the reference and both paths now map `worm` to DoS. Historical source-based reports still reflect two test records assigned to R2L; regenerate affected evaluations only after approval. See [the mapping review](WORM_MAPPING_REVIEW.md).
 2. The predictor expects 41 inputs; the dashboard uses a 32-feature histogram model. Decide which application model and input contract to support.
 3. The histogram configuration differs from the recorded best grid-search settings. Choose intentionally rather than replacing it merely because a search reported another setting.
 4. Define artifact metadata: algorithm, input names/order, preprocessing, class mapping, dependency versions, training configuration, mapping version, and evaluation provenance.

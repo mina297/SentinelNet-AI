@@ -19,6 +19,7 @@ ATTACK_MAPPING = {
     "apache2": "DoS",
     "processtable": "DoS",
     "udpstorm": "DoS",
+    "worm": "DoS",
 
     # Probe
     "ipsweep": "Probe",
@@ -44,7 +45,6 @@ ATTACK_MAPPING = {
     "httptunnel": "R2L",
     "sendmail": "R2L",
     "named": "R2L",
-    "worm": "R2L",
 
     # U2R
     "buffer_overflow": "U2R",

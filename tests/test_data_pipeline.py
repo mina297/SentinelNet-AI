@@ -56,3 +56,11 @@ def test_expected_attack_classes():
     expected = {"Normal", "DoS", "Probe", "R2L", "U2R"}
 
     assert set(y.unique()) == expected
+
+def test_worm_records_map_to_dos():
+    _, test = load_raw_data()
+    worm_records = test.loc[test["label"].eq("worm")]
+    assert len(worm_records) == 2
+    mapped = map_attack_labels(worm_records)
+    assert mapped["label"].eq("DoS").all()
+    assert worm_records["label"].eq("worm").all()

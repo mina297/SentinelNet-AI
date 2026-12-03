@@ -42,7 +42,7 @@ The default kernel budget is two threads/processes; use `--threads` to change it
 
 ## Remaining modeling decisions
 
-The notebook's `worm` mapping remains unchanged and differs from the reusable source module. The histogram configuration remains unchanged even though saved grid-search results differ. Test-guided exploratory feature/model choices are not converted into an untouched-holdout evaluation by these execution fixes. SMOTE treatment of encoded categoricals and the neural validation methodology still warrant modeling review.
+The notebook's `worm` mapping remains unchanged; the reusable source module now agrees on DoS. Historical source-based evaluation results retain the old mapping until an approved rerun (see [the mapping review](WORM_MAPPING_REVIEW.md)). The histogram configuration remains unchanged even though saved grid-search results differ. Test-guided exploratory feature/model choices are not converted into an untouched-holdout evaluation by these execution fixes. SMOTE treatment of encoded categoricals and the neural validation methodology still warrant modeling review.
 
 The dashboard and shared predictor remain separate 32-feature histogram and 41-feature XGBoost paths. This branch does not replace their models or update their interfaces.
 
