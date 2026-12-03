@@ -1,0 +1,23 @@
+{
+  "mlflow_version": "3.18.0",
+  "historical_report_rows_imported": 23,
+  "historical_imports_labeled": true,
+  "saved_xgboost_evaluation_run": "063cf70af5c64f0795bb440b1fe0078c",
+  "saved_xgboost_metrics_match_recorded_csv": true,
+  "logged_model_reload_predictions_equal_on_50_test_records": true,
+  "notebook_classical_runs_verified": [
+    "Histogram gradient boosting",
+    "Logistic regression",
+    "XGBoost SMOTE",
+    "XGBoost random oversampling"
+  ],
+  "existing_notebook_cells_identical": true,
+  "existing_training_code_data_and_models_unchanged": true,
+  "tests_passed": 36,
+  "output_safety_subtests_passed": 4,
+  "ui_http_status": 200,
+  "local_ui": "http://127.0.0.1:5000",
+  "scope": "Model-stage notebook logging checked. The original grid and full neural training were not repeated for this integration.",
+  "local_failed_runs": "Initial serializer failures remain marked FAILED for provenance.",
+  "keras_metrics_and_architecture_fixture_verified": true
+}
