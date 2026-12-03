@@ -100,6 +100,10 @@ The isolated notebook run reproduced the histogram experiment's **85.04% accurac
 
 Test results informed exploratory notebook choices, so its scores do not constitute an untouched-holdout claim. The notebook's historical outputs remain reference values; generated run outputs and manifests identify fresh executions. Full computation passed in the recorded environment; inline plots were separately verified through the model stage after a plotting-backend correction.
 
+## Streamlit Community Cloud deployment
+
+The app entrypoint is `dashboard/app.py`; its cloud runtime dependencies are pinned in `dashboard/requirements.txt`. See [the deployment guide](docs/STREAMLIT_DEPLOYMENT.md) for the repository, branch, Python version, and Cloud form settings. Hosted deployment must be verified after signing in to Community Cloud. The current app remains a single-page prediction demo with one added training-category chart.
+
 ## Remaining work
 
 1. Agree on attack mapping, application model, feature contract, artifact metadata, and evaluation policy.
