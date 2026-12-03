@@ -29,7 +29,7 @@ These were documented, not repaired:
 3. Test results influenced feature and parameter decisions; these are exploratory benchmark results, not an untouched final holdout.
 4. Custom metric printouts reverse R2L and U2R after encoding. The observed order is DoS=0, Normal=1, Probe=2, R2L=3, U2R=4. The logistic baseline also filters string targets using integer IDs, producing an empty-class metric.
 5. The notebook separately fits training and test LabelEncoders. Notebook XGBoost outputs warn that `class_weight` is unused. SMOTE interpolates already one-hot-encoded inputs.
-6. The notebook maps `worm` to DoS; the source data module maps it to R2L. Two test records are affected.
+6. At the original presentation review, the source module assigned two `worm` test records to R2L. It now matches the notebook: DoS. Historical outputs remain unchanged; see [the mapping review](WORM_MAPPING_REVIEW.md).
 7. Nine features are removed from the notebook's training frame only. The recorded consistency check therefore reports 32 training columns versus 41 test columns. Existing transformers choose named inputs, but the frame schemas differ.
 8. The saved grid-search best parameters differ from the displayed histogram-model parameters. No selection was changed during editing.
 9. Notebook exports go to `data/processed/`; application artifacts are loaded from `models/artifacts/`. The SHAP background artifact has no regeneration code in the inspected source.
