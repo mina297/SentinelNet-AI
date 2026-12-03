@@ -104,6 +104,10 @@ Test results informed exploratory notebook choices, so its scores do not constit
 
 The app entrypoint is `dashboard/app.py`; its cloud runtime dependencies are pinned in `dashboard/requirements.txt`. See [the deployment guide](docs/STREAMLIT_DEPLOYMENT.md) for the repository, branch, Python version, and Cloud form settings. Hosted deployment must be verified after signing in to Community Cloud. The current app remains a single-page prediction demo with one added training-category chart.
 
+## MLflow experiment tracking
+
+Local MLflow tracking supports tagged CSV imports, fresh evaluation of the saved XGBoost pipeline, and opt-in notebook runs with parameters, metrics, confusion matrices, and classical model artifacts. See [the MLflow guide](docs/MLFLOW.md) for setup and commands. Historical imports and fresh evaluations are labeled separately; existing application artifacts remain unchanged.
+
 ## Remaining work
 
 1. Agree on attack mapping, application model, feature contract, artifact metadata, and evaluation policy.

@@ -19,3 +19,9 @@ models/artifacts/random_forest_pipeline.joblib
 
 # Isolated Streamlit deployment check environment
 /.venv-streamlit/
+
+# Local MLflow tracking database and artifacts
+/mlflow-data/
+/mlruns/
+/mlflow.db*
+/.venv-mlflow/
