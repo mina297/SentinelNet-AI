@@ -1,3 +1,8 @@
+> **Current repository navigation — notebook presentation branch**
+>
+> Start with the [analysis notebook](notebooks/01_Data_Collection_and_Understanding.ipynb), [project guide](docs/PROJECT_GUIDE.md), and [presentation review](docs/NOTEBOOK_PRESENTATION_REVIEW.md).
+> The project now lives directly at this repository root. Data/preprocessing modules, model experiments and artifacts, prediction functions, tests, and a dashboard have been added since the assessment snapshot below. The older nested-layout instructions and preparation-only checklist are historical. Full execution remains subject to the environment and review notes; this editorial pass did not retrain models or change teammates' implementations.
+
 <div align="center">
 
 # 🛡️ SentinelNet AI
