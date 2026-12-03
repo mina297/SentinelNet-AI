@@ -1,0 +1,39 @@
+{
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "source_sha256": "0d5e1d5cfad52fb4a3fada13b0fad65ce2e06dc270d97638e54da8e58873b621",
+  "full_execution": {
+    "status": "passed",
+    "code_cells": 49,
+    "started_utc": "2026-12-03T15:25:40.741326+00:00",
+    "finished_utc": "2026-12-03T15:46:42.815408+00:00",
+    "note": "Initial full run used Agg; plot rendering separately verified with the corrected inline runner."
+  },
+  "inline_models_execution": {
+    "status": "passed",
+    "saved_png_plots": 4,
+    "includes_grid_search": false,
+    "includes_neural_training": false
+  },
+  "tests": {
+    "passed": 29,
+    "output_safety_subtests_passed": 4
+  },
+  "protected_source_and_artifacts_unchanged": true,
+  "historical_summary_values_reproduced": [
+    "85.04% accuracy",
+    "83.97% weighted F1",
+    "85.90% weighted precision"
+  ],
+  "local_evidence_directories": [
+    "reports/notebook-runs/data-verification",
+    "reports/notebook-runs/models-with-plots",
+    "reports/notebook-runs/full-verification"
+  ],
+  "limitations": [
+    "The recorded original grid search is exploratory, not an untouched-holdout claim.",
+    "The full-run source and all its executable cells were checked; the inline plotting backend was separately checked through the models stage.",
+    "Different hardware/package versions may alter results; neural training now has a fixed seed.",
+    "Application models and source modules were not replaced."
+  ]
+}

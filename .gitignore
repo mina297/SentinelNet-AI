@@ -14,3 +14,5 @@ htmlcov/
 
 # Local baseline artifact
 models/artifacts/random_forest_pipeline.joblib
+# Isolated notebook verification output
+/reports/notebook-runs/

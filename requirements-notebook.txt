@@ -1,0 +1,9 @@
+# Notebook execution and verification. Application requirements stay team-owned.
+-r requirements.txt
+scipy
+tensorflow
+shap
+nbclient
+nbconvert
+nbformat
+pytest
