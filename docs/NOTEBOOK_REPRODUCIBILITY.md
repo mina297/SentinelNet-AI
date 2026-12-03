@@ -6,10 +6,10 @@ Use Python 3.13. From the repository root in PowerShell:
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-notebook.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-notebook-lock.txt
 ```
 
-After the checked environment is frozen, use `requirements-notebook-lock.txt` instead to install the exact verified versions. This lock describes Windows/Python 3.13, not every platform or the original training environment. Application artifacts may require their original training versions.
+The lock file installs the exact checked versions. `requirements-notebook.txt` lists the direct requirements for intentional environment updates. This lock describes Windows/Python 3.13, not every platform or the original training environment. Application artifacts may require their original training versions.
 
 Select `.venv\Scripts\python.exe` as the VS Code notebook kernel. The notebook now locates its repository from the root or any subdirectory.
 
@@ -49,3 +49,13 @@ The dashboard and shared predictor remain separate 32-feature histogram and 41-f
 ## Results and evidence
 
 Consult a run's manifest for its stage, status, environment, source hash, and preservation checks. Historical percentages in the source notebook are not a promise that new executions reproduce them exactly. Package versions, seeded neural initialization, execution order, and previously stale outputs can cause differences. Only a completed `full` run establishes full execution in the recorded environment.
+
+## Verification completed on this branch
+
+The data stage, model stage with inline figures, and full executable notebook all passed in the isolated Windows/Python 3.13 environment. The full run included the original grid search and neural-network experiment. All 29 tests and four output-safety subtests passed. Committed data, application model artifacts, and the source notebook were unchanged by execution.
+
+The initial full run used the noninteractive Agg backend, which omitted embedded figures. The runner was corrected to use the inline backend, and the models stage then verified four embedded plots, including the SHAP waterfall. No second 540-fit search was performed solely for this rendering correction.
+
+The histogram model's fresh output reproduced 85.04% accuracy, 83.97% weighted F1, and 85.90% weighted precision. The historical opening summary remains unchanged. The neural model is a separate experiment, not a replacement for the histogram pipeline.
+
+See [the verification receipt](NOTEBOOK_VERIFICATION.json) for source hash, scope, and local evidence paths. Generated notebooks and HTML previews remain ignored under `reports/notebook-runs/`. The Python 3.13 environment can be selected directly in VS Code; no global kernel registration was needed.

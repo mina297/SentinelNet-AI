@@ -1,3 +1,5 @@
+> **Notebook execution:** See [the reproduction guide](docs/NOTEBOOK_REPRODUCIBILITY.md) for the Python 3.13 environment, isolated verification runner, and execution fixes. Historical result outputs remain reference values.
+
 > **Current repository navigation — notebook presentation branch**
 >
 > Start with the [analysis notebook](notebooks/01_Data_Collection_and_Understanding.ipynb), [project guide](docs/PROJECT_GUIDE.md), and [presentation review](docs/NOTEBOOK_PRESENTATION_REVIEW.md).

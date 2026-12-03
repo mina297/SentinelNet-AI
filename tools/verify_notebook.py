@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.metadata
 import json
 import os
 from pathlib import Path
@@ -22,12 +21,29 @@ def sha256(path):
 
 
 def select_cells(notebook, stage):
-    permitted = {"stage-data"}
-    if stage in ("models", "full"):
-        permitted.add("stage-models")
+    if stage not in {"data", "models", "full"}:
+        raise ValueError(f"Unknown execution stage: {stage}")
+    # Full means every executable source cell, including future untagged additions.
     if stage == "full":
-        permitted.update(("stage-grid", "stage-neural"))
+        return list(notebook.cells)
+    permitted = {"stage-data"}
+    if stage == "models":
+        permitted.add("stage-models")
+    known = {"stage-data", "stage-models", "stage-grid", "stage-neural"}
+    for cell in notebook.cells:
+        if cell.cell_type == "code" and not known.intersection(cell.metadata.get("tags", [])):
+            raise ValueError("Partial execution requires a known stage tag on every code cell.")
     return [c for c in notebook.cells if c.cell_type == "markdown" or permitted.intersection(c.metadata.get("tags", []))]
+
+
+def validate_output_directory(output):
+    output = output.resolve()
+    protected = [ROOT / p for p in ("data", "models", "src", "tests", "dashboard", "notebooks", ".git", ".venv", "tools", "docs", "config")]
+    if output == ROOT or any(output == p or p in output.parents for p in protected):
+        raise ValueError("Output directory must not be inside protected project folders.")
+    if output.exists():
+        raise ValueError("Use a new output directory so prior verification evidence is preserved.")
+    return output
 
 
 def main(argv=None):
@@ -48,11 +64,10 @@ def main(argv=None):
     from jupyter_client.kernelspec import KernelSpecManager
 
     output = (args.output_dir or ROOT / "reports/notebook-runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")).resolve()
-    protected_dirs = [ROOT / p for p in ("data", "models", "src", "tests", "dashboard", "notebooks", ".git", ".venv", "tools", "docs", "config")]
-    if output == ROOT or any(output == p or p in output.parents for p in protected_dirs):
-        parser.error("Output directory must not be inside protected project folders.")
-    if output.exists():
-        parser.error("Use a new output directory so prior verification evidence is preserved.")
+    try:
+        output = validate_output_directory(output)
+    except ValueError as exc:
+        parser.error(str(exc))
     output.mkdir(parents=True)
     exports = output / "exports"
     exports.mkdir()
@@ -77,7 +92,7 @@ def main(argv=None):
         f"os.environ['LOKY_MAX_CPU_COUNT'] = {str(args.threads)!r}\n"
         f"os.environ['TF_NUM_INTRAOP_THREADS'] = {str(args.threads)!r}\n"
         f"os.environ['TF_NUM_INTEROP_THREADS'] = {str(args.threads)!r}\n"
-        "os.environ['MPLBACKEND'] = 'Agg'\n"
+        "os.environ['MPLBACKEND'] = 'module://matplotlib_inline.backend_inline'\n"
         "os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'\n"
     )
     notebook.cells.insert(0, setup)
@@ -95,6 +110,7 @@ def main(argv=None):
         "source_sha256": source_hash, "selected_code_cell_ids": selected,
         "started_utc": datetime.now(timezone.utc).isoformat(), "thread_budget": args.threads,
         "historical_summary_recomputed": False,
+        "plot_backend": "module://matplotlib_inline.backend_inline",
     }
     def save():
         (output / "run.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
