@@ -1,0 +1,6 @@
+{
+  "experiment": "No Class Weight",
+  "accuracy": "0.9987299067275253",
+  "macro_f1": "0.9504513088913292",
+  "weighted_f1": "0.9987173095196665"
+}

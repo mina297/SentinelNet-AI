@@ -1,0 +1,6 @@
+{
+  "experiment": "Extra Trees More Trees",
+  "accuracy": "0.9986505258979956",
+  "macro_f1": "0.9534323127139528",
+  "weighted_f1": "0.9986462859490512"
+}

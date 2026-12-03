@@ -1,0 +1,50 @@
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.14
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: null
+model_size_bytes: 2995198
+model_uuid: c1ac4d8d4e7d4ba4aa7d03853b4a55e6
+prompts: null
+signature:
+  inputs: '[{"type": "long", "name": "duration", "required": true}, {"type": "string",
+    "name": "protocol_type", "required": true}, {"type": "string", "name": "service",
+    "required": true}, {"type": "string", "name": "flag", "required": true}, {"type":
+    "long", "name": "src_bytes", "required": true}, {"type": "long", "name": "dst_bytes",
+    "required": true}, {"type": "long", "name": "land", "required": true}, {"type":
+    "long", "name": "wrong_fragment", "required": true}, {"type": "long", "name":
+    "urgent", "required": true}, {"type": "long", "name": "hot", "required": true},
+    {"type": "long", "name": "num_failed_logins", "required": true}, {"type": "long",
+    "name": "logged_in", "required": true}, {"type": "long", "name": "num_compromised",
+    "required": true}, {"type": "long", "name": "root_shell", "required": true}, {"type":
+    "long", "name": "su_attempted", "required": true}, {"type": "long", "name": "num_root",
+    "required": true}, {"type": "long", "name": "num_file_creations", "required":
+    true}, {"type": "long", "name": "num_shells", "required": true}, {"type": "long",
+    "name": "num_access_files", "required": true}, {"type": "long", "name": "num_outbound_cmds",
+    "required": true}, {"type": "long", "name": "is_host_login", "required": true},
+    {"type": "long", "name": "is_guest_login", "required": true}, {"type": "long",
+    "name": "count", "required": true}, {"type": "long", "name": "srv_count", "required":
+    true}, {"type": "double", "name": "serror_rate", "required": true}, {"type": "double",
+    "name": "srv_serror_rate", "required": true}, {"type": "double", "name": "rerror_rate",
+    "required": true}, {"type": "double", "name": "srv_rerror_rate", "required": true},
+    {"type": "double", "name": "same_srv_rate", "required": true}, {"type": "double",
+    "name": "diff_srv_rate", "required": true}, {"type": "double", "name": "srv_diff_host_rate",
+    "required": true}, {"type": "double", "name": "dst_host_rerror_rate", "required":
+    true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-03 17:18:23.626272'
