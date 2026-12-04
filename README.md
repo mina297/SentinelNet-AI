@@ -1,4 +1,9 @@
-# SentinelNet AI
+🛡️ SentinelNet AI
+Real-Time Network Intrusion & Threat Risk Scoring
+A Data Science graduation project developed as part of the Digital Egypt Pioneers Initiative (DEPI).
+
+Network-traffic classification • Threat intelligence • Explainable risk prioritization
+
 
 **Network intrusion classification and threat-risk research**
 
