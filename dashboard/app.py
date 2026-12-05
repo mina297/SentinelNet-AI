@@ -25,7 +25,13 @@ def training_category_counts():
         .rename("Training connections")
         .to_frame()
     )
+@st.cache_resource
+def load_model():
+    return joblib.load(ARTIFACTS_DIR / "final_model.pkl")
 
+@st.cache_resource
+def load_background():
+    return joblib.load(ARTIFACTS_DIR / "shap_background.pkl")
 
 st.subheader("Training data: connection categories")
 st.bar_chart(
@@ -197,8 +203,7 @@ def user_input_features():
 input_df = user_input_features()
 with st.expander("View input record (32 features)"):
     st.dataframe(input_df.T)
-
-model = joblib.load(ARTIFACTS_DIR / "final_model.pkl")
+model = load_model()
 CLASS_NAMES = {0: "DoS", 1: "Normal", 2: "Probe", 3: "R2L", 4: "U2R"}
 CLASS_INFO = {
     "Normal": "Legitimate traffic with no sign of an attack.",
@@ -207,7 +212,6 @@ CLASS_INFO = {
     "R2L": "Remote to Local: an outside machine tries to gain unauthorized access to a local account.",
     "U2R": "User to Root: a normal user account tries to gain administrator (root) privileges.",
 }
-model.predict(input_df)
 if st.button("🔍 Predict", type="primary"):
     prediction = model.predict(input_df)[0]
     probabilities = model.predict_proba(input_df)[0]
@@ -255,7 +259,12 @@ if st.button("🔍 Predict", type="primary"):
     shap_prediction = prediction
     class_idx = class_idx = list(clf.classes_).index(shap_prediction)
     Z_row = pd.DataFrame(preprocessor.transform(input_df), columns=feature_names)
-    background = joblib.load(ARTIFACTS_DIR / "shap_background.pkl")
+    def feature_value(name):
+        """Original input value if the column exists, otherwise the transformed value."""
+        if name in input_df.columns:
+            return input_df[name].iloc[0]
+        return Z_row[name].iloc[0]
+    background = load_background()
     explainer = shap.Explainer(
         clf.decision_function,
         shap.maskers.Independent(background),
@@ -278,24 +287,21 @@ if st.button("🔍 Predict", type="primary"):
     top_i = int(np.argmax(np.abs(shap_values)))
     up_i = int(np.argmax(shap_values))
     down_i = int(np.argmin(shap_values))
-    top_feature = feature_names[top_i]
-    top_value = input_df[top_feature].iloc[0]
-    direction = "toward" if shap_values[top_i] > 0 else "away from"
     label = CLASS_NAMES[prediction]
     st.markdown(
         f"**Most important feature:** `{feature_names[top_i]}` "
-        f"(value: {input_df[feature_names[top_i]].iloc[0]}). "
+        f"(value: {feature_value(feature_names[top_i])}). "
         f"It changed the score of **{label}** by {shap_values[top_i]:+.2f}."
     )
     if shap_values[up_i] > 0:
         st.markdown(
             f"**Biggest push toward {label}:** `{feature_names[up_i]}` "
-            f"(value: {input_df[feature_names[up_i]].iloc[0]}), {shap_values[up_i]:+.2f}."
+            f"(value: {feature_value(feature_names[up_i])}), {shap_values[up_i]:+.2f}."
         )
     if shap_values[down_i] < 0:
         st.markdown(
             f"**Biggest push against {label}:** `{feature_names[down_i]}` "
-            f"(value: {input_df[feature_names[down_i]].iloc[0]}), {shap_values[down_i]:+.2f}."
+            f"(value: {feature_value(feature_names[down_i])}), {shap_values[down_i]:+.2f}."
         )
     st.caption(
     "Red bars raise the score of the predicted class and blue bars lower it. "
