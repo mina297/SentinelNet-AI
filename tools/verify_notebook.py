@@ -20,6 +20,24 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def protected_data_model_files(project_root):
+    """Find preservation targets in both a Git checkout and a source archive."""
+    project_root = Path(project_root)
+    if (project_root / ".git").exists():
+        return subprocess.check_output(
+            ["git", "ls-files", "data", "models"],
+            cwd=project_root,
+            text=True,
+        ).splitlines()
+    # An archive has no .git, and may be unpacked below another checkout.
+    return sorted(
+        path.relative_to(project_root).as_posix()
+        for directory in (project_root / "data", project_root / "models")
+        for path in directory.rglob("*")
+        if path.is_file()
+    )
+
+
 def select_cells(notebook, stage):
     if stage not in {"data", "models", "full"}:
         raise ValueError(f"Unknown execution stage: {stage}")
@@ -72,7 +90,7 @@ def main(argv=None):
     exports = output / "exports"
     exports.mkdir()
     source_hash = sha256(NOTEBOOK)
-    tracked = subprocess.check_output(["git", "ls-files", "data", "models"], cwd=ROOT, text=True).splitlines()
+    tracked = protected_data_model_files(ROOT)
     hashes = {p: sha256(ROOT / p) for p in tracked if (ROOT / p).is_file()}
     original = nbformat.read(NOTEBOOK, as_version=4)
     nbformat.validate(original)

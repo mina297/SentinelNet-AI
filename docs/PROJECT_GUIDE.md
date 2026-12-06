@@ -14,7 +14,9 @@ The project lives directly in the `SentinelNet-AI/` repository root. There is no
 
 ```text
 SentinelNet-AI/
-|-- dashboard/app.py
+|-- dashboard/
+|   |-- app.py                   Prediction and SHAP demo
+|   `-- pages/                   Data Analysis and Attack Insights
 |-- data/
 |   |-- raw/                     Original train/test files
 |   `-- processed/               Labeled CSVs and direct notebook exports
@@ -23,22 +25,20 @@ SentinelNet-AI/
 |   |-- artifacts/               Saved application models and SHAP background
 |   `-- reports/                 Model comparison and evaluation CSVs
 |-- notebooks/                   Presented analysis notebook
-|-- reports/notebook-runs/       Local verification evidence (ignored by Git)
+|-- reports/                    Generated local verification/submission files (ignored)
 |-- src/
 |   |-- data/                    Schema, loading, mapping, validation
 |   |-- features/                Reusable encoding and scaling
 |   |-- models/                  Training, experiments, CV, evaluation
-|   |-- api/                     Python inference functions and predictor tests
-|   `-- scraping/                Reserved placeholder
+|   `-- api/                     Python inference functions and predictor tests
 |-- tests/                       Data/input/runner tests
 |-- tools/verify_notebook.py     Fresh-kernel verification runner
-|-- config/                     Reserved placeholder
 |-- requirements.txt            Existing application dependencies
 |-- requirements-notebook.txt   Direct notebook/verification dependencies
 `-- requirements-notebook-lock.txt  Checked Windows/Python 3.13 versions
 ```
 
-No application files, artifacts, or folders were moved or renamed during the handoff update.
+The final submission cleanup removes empty `.gitkeep` files. Placeholder-only `config/` and `src/scraping/` directories are no longer represented in fresh clones. Generated report folders are created when their commands run. The functional application, source modules, datasets and artifacts are preserved.
 
 ## Two inference paths
 

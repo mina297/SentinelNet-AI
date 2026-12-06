@@ -1,0 +1,2 @@
+# Preserve local tracking history in Git, but omit the machine-specific store from source archives.
+/mlflow-data export-ignore

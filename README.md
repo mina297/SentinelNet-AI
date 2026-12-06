@@ -1,17 +1,12 @@
-🛡️ SentinelNet AI
-Real-Time Network Intrusion & Threat Risk Scoring
-A Data Science graduation project developed as part of the Digital Egypt Pioneers Initiative (DEPI).
+# SentinelNet AI
 
-Network-traffic classification • Threat intelligence • Explainable risk prioritization
+**Explainable network intrusion classification with NSL-KDD**
 
+Digital Egypt Pioneers Initiative (DEPI) - Data Science graduation project.
 
-**Network intrusion classification and threat-risk research**
+SentinelNet classifies historical network-connection records into **Normal, DoS, Probe, R2L, and U2R**. It includes an analysis notebook, reusable data and ML modules, saved models, a Python prediction interface, MLflow experiment tracking, and a three-page Streamlit demonstration.
 
-Digital Egypt Pioneers Initiative (DEPI) · Data Science graduation project
-
-SentinelNet classifies historical network-connection records into **Normal, DoS, Probe, R2L, and U2R**. The repository includes a presented analysis notebook, reusable data and ML modules, saved models, prediction functions, tests, and a Streamlit demonstration.
-
-IP reputation, vulnerability context, explainable risk prioritization, and actual live traffic capture remain planned work. The current dashboard accepts manually supplied connection features.
+The current app uses manually supplied connection features and historical benchmark data. IP reputation, vulnerability context, risk prioritization, and live traffic capture remain planned work.
 
 ## Start here
 
@@ -125,6 +120,20 @@ Local MLflow tracking supports tagged CSV imports, fresh evaluation of the saved
 7. Confirm the DEPI rubric and whether actual live traffic capture is required.
 
 NSL-KDD has no usable source/destination IP columns for reputation lookups. A service name alone does not establish CVE applicability. Historical-record replay is not live monitoring, and benchmark results do not establish modern production-network effectiveness.
+
+## Submission and source archive
+
+See [the submission check](docs/SUBMISSION_READINESS.md) for tested scope, remaining presentation/model limitations, and source-package contents.
+
+To create a source archive from the selected commit:
+
+```powershell
+git archive --format=zip --prefix=SentinelNet-AI/ --output=SentinelNet-AI-source.zip HEAD
+```
+
+The archive includes the notebook, source code, tests, dashboard pages, runtime dependencies, datasets, and application artifacts. `.gitattributes` excludes the local MLflow store from source archives; its tracked history is preserved in Git. Virtual environments, caches and credentials are not tracked and are not part of `git archive`.
+
+The Dev Container starts the dashboard with Python 3.13 and `dashboard/requirements.txt`. It is an app-demo environment, not the full notebook/MLflow environment; use the corresponding requirements and guides for those workflows.
 
 ## Collaboration
 

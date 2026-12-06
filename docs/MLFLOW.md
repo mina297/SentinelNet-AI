@@ -88,7 +88,7 @@ Every command accepts `--store-dir` to choose another dedicated local store. Not
 - The notebook's 32-feature model path and source module's 41-feature path now agree that `worm` is DoS. Historical source-based runs retain their old labels and metrics; see [the mapping review](WORM_MAPPING_REVIEW.md). Different feature/model paths and prior test-set use still limit comparisons.
 - Historical imports are records of existing files, not newly reproduced scores or new training runs.
 - The dashboard and saved application artifacts remain unchanged.
-- SQLite and local artifact paths are appropriate for this local setup. Sharing the repository alone does not share the ignored tracking database or artifacts.
+- SQLite and local artifact paths are appropriate for local tracking. Historical snapshots are currently preserved in Git, including a database with machine-specific artifact paths; that is not a portable shared tracking service. Source archives exclude `mlflow-data/` through `.gitattributes`. Use the included tracking/import commands to create a local store after extracting a source ZIP. See [the submission check](SUBMISSION_READINESS.md).
 
 ## Checks
 
