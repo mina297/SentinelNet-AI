@@ -15,6 +15,7 @@ IP reputation, vulnerability context, explainable risk prioritization, and actua
 
 ## Start here
 
+- [Open the Streamlit app](https://sentinelnet-ai-alb7ksci9gbcmcbjcpswmp.streamlit.app/): prediction demo, Data Analysis, and Attack Insights.
 - [Project guide](docs/PROJECT_GUIDE.md): repository layout and component boundaries.
 - [Notebook](notebooks/01_Data_Collection_and_Understanding.ipynb): analysis, experiments, and historical outputs.
 - [Reproduction guide](docs/NOTEBOOK_REPRODUCIBILITY.md): isolated execution and exact environment setup.
@@ -107,7 +108,7 @@ Test results informed exploratory notebook choices, so its scores do not constit
 
 ## Streamlit Community Cloud deployment
 
-The app entrypoint is `dashboard/app.py`; its cloud runtime dependencies are pinned in `dashboard/requirements.txt`. See [the deployment guide](docs/STREAMLIT_DEPLOYMENT.md) for the repository, branch, Python version, and Cloud form settings. Hosted deployment must be verified after signing in to Community Cloud. The current app remains a single-page prediction demo with one added training-category chart.
+The app entrypoint is `dashboard/app.py`; its cloud runtime dependencies are pinned in `dashboard/requirements.txt`. See [the deployment guide](docs/STREAMLIT_DEPLOYMENT.md) for the repository, branch, Python version, and Cloud form settings. Hosted deployment must be verified after signing in to Community Cloud. The app contains three pages: the prediction demo, Data Analysis, and Attack Insights. Additional page files live in lowercase `dashboard/pages/` so Streamlit can discover them on Linux. Changes merged into the configured `main` branch should update the existing app URL; verify the deployed revision and all three pages in Community Cloud.
 
 ## MLflow experiment tracking
 
