@@ -1,0 +1,75 @@
+{
+  "review_date": "2026-12-06",
+  "baseline_commit": "baebc85b7ad7ea352623a56920ec2a198ee48537",
+  "pytest": {
+    "passed": 40,
+    "failed": 0,
+    "subtests_passed": 4,
+    "warnings": 15,
+    "seconds": 27.42
+  },
+  "dependency_checks": {
+    "development": "passed",
+    "pinned_dashboard": "passed"
+  },
+  "notebook_data_stage": {
+    "status": "passed",
+    "source_unchanged": true,
+    "data_and_models_unchanged": true
+  },
+  "source_archive_data_stage": {
+    "status": "passed",
+    "source_unchanged": true,
+    "data_and_models_unchanged": true,
+    "git_directory_present": false
+  },
+  "prior_full_notebook": {
+    "status": "passed",
+    "code_cells": 55,
+    "finished_utc": "2026-12-03T21:14:17.726034+00:00",
+    "current_code_cells_identical": true,
+    "grid_and_neural_repeated_for_cleanup": false
+  },
+  "source_archive_app": {
+    "all_three_pages": true,
+    "prediction_and_shap": true,
+    "pinned_runtime": true
+  },
+  "live_app": {
+    "url": "https://sentinelnet-ai-alb7ksci9gbcmcbjcpswmp.streamlit.app/",
+    "all_three_pages": true,
+    "default_prediction": true,
+    "confidence": true,
+    "shap": true,
+    "runtime_errors": [],
+    "method": "Normal public Streamlit session; no deployment settings changed."
+  },
+  "removed_gitkeep": [
+    "config/.gitkeep",
+    "dashboard/.gitkeep",
+    "models/.gitkeep",
+    "reports/.gitkeep",
+    "src/api/.gitkeep",
+    "src/data/.gitkeep",
+    "src/features/.gitkeep",
+    "src/models/.gitkeep",
+    "src/scraping/.gitkeep"
+  ],
+  "preservation": {
+    "protected_files_unchanged": true,
+    "protected_file_count": 187,
+    "notebook_model_calculations_and_recorded_outputs_unchanged": true
+  },
+  "devcontainer": {
+    "python": "3.13",
+    "requirements": "dashboard/requirements.txt",
+    "json_valid": true,
+    "image_tag_verified_in_microsoft_registry": true,
+    "container_build_executed": false
+  },
+  "archive_policy": {
+    "local_mlflow_store_excluded": true,
+    "tracked_history_deleted": false,
+    "virtual_environments_and_git_metadata_excluded": true
+  }
+}

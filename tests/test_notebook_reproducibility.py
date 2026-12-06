@@ -36,6 +36,22 @@ class NotebookReproducibilityTests(unittest.TestCase):
                 self.assertEqual(len(tags), 1)
                 self.assertIn(tags[0], {"stage-data", "stage-models", "stage-grid", "stage-neural"})
 
+    def test_source_archive_protects_files_without_calling_git(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory)
+            (parent / ".git").mkdir()
+            archive = parent / "source-archive"
+            for name in ("data/raw/train.txt", "models/artifacts/model.pkl", "README.md"):
+                target = archive / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("fixture", encoding="utf-8")
+            with patch.object(runner.subprocess, "check_output", side_effect=AssertionError("Git must not be called for a ZIP")):
+                self.assertEqual(runner.protected_data_model_files(archive), [
+                    "data/raw/train.txt", "models/artifacts/model.pkl",
+                ])
+
     def test_runner_refuses_protected_or_existing_output_locations(self):
         for output in (ROOT, ROOT / "models/artifacts/new-run", ROOT / "data/processed/new-run",
                        ROOT / "reports/../models/new-run"):
