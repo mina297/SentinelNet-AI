@@ -109,18 +109,6 @@ The app entrypoint is `dashboard/app.py`; its cloud runtime dependencies are pin
 
 Local MLflow tracking supports tagged CSV imports, fresh evaluation of the saved XGBoost pipeline, and opt-in notebook runs with parameters, metrics, confusion matrices, and classical model artifacts. See [the MLflow guide](docs/MLFLOW.md) for setup and commands. Historical imports and fresh evaluations are labeled separately; existing application artifacts remain unchanged.
 
-## Remaining work
-
-1. Agree on attack mapping, application model, feature contract, artifact metadata, and evaluation policy.
-2. Align dashboard inference with the shared predictor and verify artifact compatibility.
-3. Implement AbuseIPDB enrichment for separately supplied valid IP addresses.
-4. Implement NVD/CVE context using defensible asset/product/version evidence.
-5. Define and test explainable analyst-priority rules.
-6. Complete integrated application checks and deployment documentation.
-7. Confirm the DEPI rubric and whether actual live traffic capture is required.
-
-NSL-KDD has no usable source/destination IP columns for reputation lookups. A service name alone does not establish CVE applicability. Historical-record replay is not live monitoring, and benchmark results do not establish modern production-network effectiveness.
-
 ## Submission and source archive
 
 See [the submission check](docs/SUBMISSION_READINESS.md) for tested scope, remaining presentation/model limitations, and source-package contents.
